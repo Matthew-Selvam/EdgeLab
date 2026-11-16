@@ -1,5 +1,10 @@
 # EdgeLab prediction and evaluation methodology
 
+The separate [historical EPL expansion](DATASET_EXPANSION.md) adds 2011–12
+through 2014–15 results to a new 5,320-match CSV. It does not alter the
+3,800-match input, frozen splits or saved scores described below. The expanded
+file has no approved model evaluation protocol.
+
 For the verified aggregate findings, caveats, reproduction commands and
 release audit, see the [research report](EDGELAB_RESEARCH_REPORT.md).
 

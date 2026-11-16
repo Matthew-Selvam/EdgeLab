@@ -3,14 +3,15 @@
 Run commands from the repository root in a fresh, isolated checkout. Generation
 commands write local ignored outputs; do not run them over an artifact snapshot
 you intend to preserve. EdgeLab supports Python **3.12** for this audited
-workflow (tested on Python 3.12.13, macOS arm64). Other Python versions and
+workflow (tested on Python 3.12.13 and 3.12.16, macOS arm64). Other Python versions and
 platforms have not been verified. `requirements.txt` pins the audited environment;
 `pyproject.toml` declares package dependencies and console commands.
 
 No raw datasets or historical generated outputs are included in the public file
 allowlist. The complete test suite includes real-data and saved-artifact checks,
-so generate the core artifacts before running it. A bare checkout without those
-inputs is not expected to pass the full suite.
+so acquire both pinned OpenFootball source sets and generate the original and
+separate expanded datasets, plus the core research artifacts, before running it.
+A bare checkout without those inputs is not expected to pass the full suite.
 
 ## 1. Environment
 
@@ -27,7 +28,7 @@ wheel installation or offline dependency installation. The requirements snapshot
 includes packages from the original research environment beyond the minimal
 runtime; no new dependency is needed for release hardening.
 
-## 2. Acquire the permitted results source
+## 2. Acquire the permitted results sources
 
 [OpenFootball football.json](https://github.com/openfootball/football.json#license)
 dedicates its data to the public domain under CC0. The ten EPL source files for
@@ -37,9 +38,10 @@ are in `docs/OPENFOOTBALL_SOURCES.json`.
 
 ```bash
 .venv/bin/python scripts/fetch_openfootball.py
+.venv/bin/python scripts/fetch_openfootball_expansion.py
 ```
 
-This fixed, one-time acquisition reads only those ten public results URLs. It
+The first acquisition helper reads only those ten public results URLs. It
 downloads missing files into `data/raw/openfootball/YYYY-YY.json`, verifies hashes
 before writing, reuses matching existing files, and refuses to replace differing
 local sources. It does not access Football-Data.co.uk or fetch odds. Alternatively,
@@ -48,10 +50,17 @@ season filename. Do not substitute a moving upstream revision: the 2019–20 sou
 manifest intentionally contains the documented 66 July date errors corrected by
 the ingestion pipeline. Hash drift requires review, not a relaxed test.
 
-## 3. Generate the core historical research artifacts
+The second helper fetches four older EPL seasons (2011–12 through 2014–15)
+from the same pinned revision into the separate ignored
+`data/raw/openfootball_expansion/` directory. Its exact URLs and hashes are
+in `docs/OPENFOOTBALL_EXPANSION_SOURCES.json`. It verifies SHA-256 before
+writing and leaves matching local files unchanged. Neither helper fetches odds.
+
+## 3. Generate both datasets and the core historical research artifacts
 
 ```bash
 .venv/bin/python -m edgelab.data
+.venv/bin/python -m edgelab.data.expand
 .venv/bin/python -m edgelab.evaluation --input data/processed/premier_league_matches.csv --output-dir data/processed
 .venv/bin/python -m edgelab.evaluation.robustness --input data/processed/premier_league_matches.csv --reference-dir data/processed/predictions --output-dir data/processed/robustness
 .venv/bin/python -m edgelab.evaluation.calibration --input data/processed/premier_league_matches.csv --robustness-dir data/processed/robustness --frozen-dir data/processed/predictions --output-dir data/processed/calibration
@@ -67,6 +76,8 @@ metrics/report from the default saved predictions and is optional after backtest
 | Local output | Expected check |
 |:--|:--|
 | `data/processed/premier_league_matches.csv` | 3,800 fixtures, ten seasons × 380; no rejected/skipped results |
+| `data/processed/premier_league_expanded.csv` | Separate 5,320 fixtures, fourteen seasons × 380; all original rows preserved |
+| `data/processed/expansion/ingestion_audit.json` | 1,520 new accepted fixtures with row-level source lineage; zero rejections and duplicates in the verified source set |
 | `data/processed/date_corrections.json` | 66 audited July 2019 → July 2020 corrections; raw inputs unchanged |
 | `data/processed/ingestion_report.json` | Counts/provenance; `generated_at` changes between runs |
 | `data/processed/predictions/` | 2,280 forecast rows = three models × 760 validation/test fixtures; summary, metrics and evaluation report |
@@ -93,6 +104,19 @@ dashboard reads generated artifacts and never trains models. The Research
 Explorer requires the robustness and calibration outputs. Missing files produce
 an explanatory message. Market derivatives are not dashboard inputs. The full
 suite includes Streamlit AppTest; a health endpoint alone is not visual QA.
+
+### Separate historical EPL dataset
+
+Sections 2 and 3 build the 5,320-match results dataset without changing the
+frozen 3,800-match input or evaluation outputs. The full suite checks the four
+new source files, so this acquisition and generation are prerequisites for
+the documented full-suite run.
+
+The four raw sources stay under `data/raw/openfootball_expansion/`; the
+new CSV and deterministic audit are under `data/processed/`. The source
+manifest is `docs/OPENFOOTBALL_EXPANSION_SOURCES.json`. See
+[DATASET_EXPANSION.md](DATASET_EXPANSION.md) for checks, hashes and limitations.
+Do not pass the expanded file to the frozen evaluation commands.
 
 ## 5. Optional retrospective closing-market study: manual inputs
 

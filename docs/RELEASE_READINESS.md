@@ -1,5 +1,47 @@
 # Public release hardening audit
 
+## Current v0.2.0 candidate — 2026-11-11
+
+The initial EdgeLab repository is now public. The local checkout is on `main`
+at `6b069b5f5d3190b1418e107776581d94b18cc18b`, with `origin/main` at
+the same commit. The root MIT licence is committed. The proposed
+**v0.2.0 — Historical EPL Dataset Expansion** release is still local:
+no expansion files have been staged or committed, and no tag or release
+has been created. Four unrelated dashboard files have separate pre-existing
+local edits and are excluded from this release candidate.
+
+The original research dataset remains **3,800** EPL fixtures from 2015–16
+through 2024–25. A separately generated dataset contains **5,320** fixtures
+across 2011–12 through 2024–25: 1,520 accepted older fixtures, 380 per new
+season, with zero rejected or duplicate records in the pinned source set.
+The existing models, evaluation splits and saved scores still use only the
+original dataset. The expansion is not evidence of improved forecasting.
+
+The full working tree passed **242 tests**. A fresh Python 3.12.16 environment
+containing the proposed public snapshot but excluding the four dashboard edits
+passed **240 tests** after acquiring the pinned OpenFootball files and
+regenerating the original and expanded datasets. The regenerated canonical,
+expanded, evaluation, robustness and calibration artifacts matched the
+current local hashes. Separate temporary reruns reproduced the current
+evaluation, robustness, calibration and market prediction and metric files
+byte for byte. The historical market metrics JSON hash printed in the research
+report does not match the current path-dependent JSON; its aggregate scores,
+coverage and protocol do match. See the report's artifact-identity note.
+
+Raw results, manually downloaded odds, fixture-level market derivatives and
+generated outputs remain local and gitignored. The optional closing-market
+study is retrospective and only partly reproducible from public contents;
+quote timestamps are unavailable, and no betting-profit claim follows. The
+current repository contains no released expansion or v0.2.0 tag. Version
+`0.2.0` is configured locally in `pyproject.toml` for the proposed release.
+
+## Historical October 2026 initial-release audit
+
+The following sections preserve the initial-release hardening record as it
+was observed before the first commit. Statements about zero tracked files,
+no licence, no remote, 226 tests and a pending initial commit describe that
+earlier checkout; the current-state section above supersedes them.
+
 This audit follows the historical readiness section in
 `EDGELAB_RESEARCH_REPORT.md`. Research conclusions, model settings and original
 artifacts are unchanged. No new model, feature, dependency or dashboard change

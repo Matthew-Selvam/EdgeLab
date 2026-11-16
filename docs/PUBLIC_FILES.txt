@@ -3,10 +3,14 @@
 LICENSE
 README.md
 docs/DATE_CORRECTION_IMPACT.md
+docs/DATASET_EXPANSION.md
+docs/DATA_DICTIONARY.md
+docs/DATA_SOURCE_AUDIT.md
 docs/EDGELAB_RESEARCH_REPORT.md
 docs/LICENSING.md
 docs/METHODOLOGY.md
 docs/ODDS_SOURCE_AUDIT.md
+docs/OPENFOOTBALL_EXPANSION_SOURCES.json
 docs/OPENFOOTBALL_SOURCES.json
 docs/PUBLIC_FILES.txt
 docs/RELEASE_READINESS.md
@@ -15,6 +19,7 @@ pyproject.toml
 requirements.txt
 scripts/audit_football_data_sources.py
 scripts/fetch_openfootball.py
+scripts/fetch_openfootball_expansion.py
 src/edgelab/__init__.py
 src/edgelab/dashboard/__init__.py
 src/edgelab/dashboard/app.py
@@ -23,6 +28,7 @@ src/edgelab/dashboard/research.py
 src/edgelab/dashboard/styles.css
 src/edgelab/data/__init__.py
 src/edgelab/data/__main__.py
+src/edgelab/data/expand.py
 src/edgelab/data/ingest.py
 src/edgelab/data/models.py
 src/edgelab/data/validators.py
@@ -48,6 +54,7 @@ tests/test_dashboard.py
 tests/test_dashboard_presentation.py
 tests/test_date_corrections.py
 tests/test_elo.py
+tests/test_expansion.py
 tests/test_ingest.py
 tests/test_integration.py
 tests/test_market_benchmark.py

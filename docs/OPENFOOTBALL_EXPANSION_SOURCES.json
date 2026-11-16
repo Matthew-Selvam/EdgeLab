@@ -1,0 +1,13 @@
+{
+  "provider": "OpenFootball football.json",
+  "revision": "e6744429ee395bc86f247348c6184bb08d4eb361",
+  "license": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md",
+  "license_id": "CC0-1.0",
+  "retrieval": "HTTPS GET from pinned raw.githubusercontent.com revision; verify SHA-256 before writing; never overwrite a differing local file",
+  "files": [
+    {"season": "2011-12", "upstream_filename": "2011-12/en.1.json", "local_filename": "2011-12.json", "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2011-12/en.1.json", "sha256": "94e29260ec3500ba69e1ffe829576b0c6297cb570ecc223ab13a2fdcae81fb98"},
+    {"season": "2012-13", "upstream_filename": "2012-13/en.1.json", "local_filename": "2012-13.json", "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2012-13/en.1.json", "sha256": "d41f9131f9dda654bff9067ffd370468b895b5ed4e9691a4b5cad2b2550fbc8b"},
+    {"season": "2013-14", "upstream_filename": "2013-14/en.1.json", "local_filename": "2013-14.json", "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2013-14/en.1.json", "sha256": "821ea8a8a078753993ed1cc9f86fb739ec18824ef07aee1df4e83f6915e29782"},
+    {"season": "2014-15", "upstream_filename": "2014-15/en.1.json", "local_filename": "2014-15.json", "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2014-15/en.1.json", "sha256": "2f24151bffd3d377810f3d2e85ead0f1b3dfef00153c6ea31f5e9ced63281a4d"}
+  ]
+}

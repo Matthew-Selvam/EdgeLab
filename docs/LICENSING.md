@@ -21,6 +21,13 @@ material retains its own terms and attribution.
 
 ## Separate source and output rights
 
+The four historical EPL expansion files are taken from the same pinned
+OpenFootball `football.json` revision under its
+[CC0 1.0 dedication](https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md).
+Their URLs and hashes are in `OPENFOOTBALL_EXPANSION_SOURCES.json`.
+The raw files and 5,320-match generated CSV remain excluded from Git as a
+project release policy. This does not change the Football-Data odds terms.
+
 - **Original EdgeLab code and documentation:** governed by the root MIT licence.
   Third-party quotations, source-format examples and other third-party material
   are excluded from that grant. Preserve their attribution and applicable terms.

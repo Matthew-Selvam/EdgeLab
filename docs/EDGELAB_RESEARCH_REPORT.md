@@ -319,8 +319,9 @@ python3.12 -m venv .venv
 The dashboard reads saved historical predictions, robustness and calibration
 artifacts; it does not refit models or display a live market benchmark.
 For checking a local artifact set without regeneration, compare SHA-256
-values below and run the tests. The following saved hashes were verified
-during this audit:
+values and run the tests. The following hashes were recorded in the original
+October 2026 audit. The first five still match the current local files;
+the market JSON row is the historical snapshot hash:
 
 | Local artifact | SHA-256 |
 |:--|:--|
@@ -331,13 +332,24 @@ during this audit:
 | `data/processed/calibration/metrics.json` | `17a6dcc65e994540b9607a329c925839c8e64bf981fce556fb35a3a4cce58958` |
 | `data/processed/market_benchmark/metrics.json` | `006b96e6f0e3a916ba2ef8cb88d4e8278330d9a54eab0cc87baaa07aed1233b1` |
 
-## Release-readiness audit
+As of **2026-11-11**, the current local market `metrics.json` SHA-256 is
+`0be8a10cca07ba6f5318a7040630715e0e2454f4efbc3bcf5b305b1ca6b3b20d`.
+A fresh benchmark run produced a byte-identical copy of that current file;
+the saved aggregate scores, coverage and protocol also match the rerun and
+the figures reported above. The JSON records absolute input paths, so its
+whole-file hash is location-sensitive. The historical JSON is unavailable
+for a field-by-field comparison, and **historical byte identity cannot be
+established**. This hash discrepancy is not evidence of a changed market
+score, but the matching aggregates do not prove that every historical JSON
+byte was identical.
 
-This section records the original research-report audit before release
-hardening. See [the subsequent release audit](RELEASE_READINESS.md) for the
-curated staging set, new safeguards, isolated reproduction results and remaining
-licensing/commit decisions. Scientific findings and historical artifact hashes
-in this report remain unchanged.
+## Historical release-readiness audit (before initial commit)
+
+This section preserves the original research-report audit before release
+hardening, when the repository had no commit or remote. See
+[the subsequent release audit](RELEASE_READINESS.md) for the initial-release
+record and its dated v0.2.0 current-state section. Scientific findings and
+historical artifact hashes in this report remain unchanged.
 
 The research **content** is coherent with the saved files: the code's
 three-outcome models and split definitions match the methodology; saved
@@ -350,25 +362,38 @@ README's obsolete claim that team-name mapping was deferred, and the
 dated odds audit's lack of a link to the later benchmark, were corrected.
 This is not a claim of exhaustive validation.
 
-The **repository is not yet ready for a reproducible public release**.
-On this checkout, `git ls-files` returns **zero tracked files** and
-`git rev-parse --verify HEAD` finds **no commit**; there is no remote
-configured. Raw and processed data are covered by `.gitignore`, but the
-source, documentation and tests have no committed release snapshot.
-The 5.7 MB generated `graphify-out/` tree is currently unignored and
-would be included by a broad add. No repository `LICENSE` file is
-present, and a fresh reader must manually obtain source data because
-raw and processed files are intentionally excluded. Before publication,
-create a curated initial commit, decide what generated graph material
-belongs in Git, declare code licensing, document the manual source
-acquisition and validate a clean-clone reproduction. Keep odds and
-fixture-level derived market data outside the public repository;
-clarify permissions for any broader use. The market-benchmark CLI accepts
-an alternate output directory, so a user could otherwise write derived
-fixture-level probabilities to a trackable location; a public release
-should guard or clearly restrict that path. The initial commit must include
-the ignore rules. No staging, commit, publication or data export was
-performed in this audit.
+At the time, the **repository was not yet ready for a reproducible public release**.
+On that historical checkout, `git ls-files` returned **zero tracked files** and
+`git rev-parse --verify HEAD` found **no commit**; there was no remote
+configured. Raw and processed data were covered by `.gitignore`, but the
+source, documentation and tests had no committed release snapshot. The
+5.7 MB generated `graphify-out/` tree was unignored and would have been
+included by a broad add. No repository `LICENSE` file was present, and
+a fresh reader needed to obtain source data manually because raw and
+processed files were intentionally excluded. The audit recommended a
+curated initial commit with ignore rules, a code licence, documented
+source acquisition and clean-clone reproduction. It also recommended
+keeping odds and fixture-level market data outside the public repository
+and clarifying permissions for broader use. The market-benchmark CLI then
+accepted an alternate output directory that could write derived fixture-level
+probabilities to a trackable location; the later release hardening added a
+path safeguard. No staging, commit, publication or data export was
+performed in that historical audit.
+
+## Current v0.2.0 release state — 2026-11-11
+
+EdgeLab now has a public initial commit and README update, a committed MIT
+licence and an `origin/main` remote. The proposed expansion remains local and
+unpublished. The original **3,800-match** EPL dataset, its model settings,
+validation and held-out splits, and saved research scores remain separate
+from the **5,320-match** expanded results dataset; no expanded-dataset model
+evaluation has been approved or reported. The working tree passed **242 tests**,
+while an isolated proposed-release snapshot that omitted four unrelated
+dashboard edits passed **240 tests**. The historical market JSON byte hash
+differs from the current local file as documented above, while the current
+benchmark scores, coverage and protocol reproduce. The closing-market
+reference remains retrospective and cannot establish executable or
+profitable forecasts. No v0.2.0 commit, tag or release has been made.
 
 ## Portfolio conclusion
 
@@ -379,6 +404,7 @@ simple models by observed Brier and log loss in the frozen validation and
 test seasons, while draw and other class-wise calibration remain imperfect.
 The retrospective closing-line reference supplies useful context but
 cannot support a contemporaneous market or wagering claim. The work is
-suitable for a student research narrative **once the repository release
-blockers above are resolved**; the current checkout should not yet be
-presented as a reproducible public release.
+suitable for a student research narrative with these limitations stated
+plainly. The initial public release blockers described in the historical
+audit were subsequently resolved. The separate historical expansion must
+not be described as a published v0.2.0 release until that release is made.

@@ -69,15 +69,24 @@ python -m pip install -r requirements.txt
 python -m pip install -e . --no-deps
 ```
 
-Download the ten pinned OpenFootball results files and generate the local dataset and forecasts:
+Download both pinned OpenFootball results sets into ignored local `data/raw/`
+directories, then build the original and separate expanded datasets. Generate
+the saved research artifacts before running the complete test suite:
 
 ```bash
 .venv/bin/python scripts/fetch_openfootball.py
+.venv/bin/python scripts/fetch_openfootball_expansion.py
 .venv/bin/python -m edgelab.data
+.venv/bin/python -m edgelab.data.expand
 .venv/bin/python -m edgelab.evaluation --input data/processed/premier_league_matches.csv --output-dir data/processed
+.venv/bin/python -m edgelab.evaluation.robustness --input data/processed/premier_league_matches.csv --reference-dir data/processed/predictions --output-dir data/processed/robustness
+.venv/bin/python -m edgelab.evaluation.calibration --input data/processed/premier_league_matches.csv --robustness-dir data/processed/robustness --frozen-dir data/processed/predictions --output-dir data/processed/calibration
 ```
 
 The ingestion pipeline applies the documented 66-match 2019–20 date correction (July 2019 to July 2020) and writes a fixture-level audit log. It preserves raw source files. The evaluation command writes saved predictions, metrics and a readable report under `data/processed/predictions/`.
+The evaluation and research-study commands use only the original 3,800-match
+CSV; the separate 5,320-match CSV has no model evaluation protocol. The
+acquisition helpers fetch pinned OpenFootball results files, not odds.
 
 Run the test suite and open the saved-results dashboard:
 
@@ -90,12 +99,21 @@ The dashboard does not train models or recompute historical forecasts. For exact
 
 ## Reproduce the research studies
 
-After generating the core dataset and evaluation files:
+### Separate historical EPL expansion
 
-```bash
-.venv/bin/python -m edgelab.evaluation.robustness --input data/processed/premier_league_matches.csv --reference-dir data/processed/predictions --output-dir data/processed/robustness
-.venv/bin/python -m edgelab.evaluation.calibration --input data/processed/premier_league_matches.csv --robustness-dir data/processed/robustness --frozen-dir data/processed/predictions --output-dir data/processed/calibration
-```
+The [dataset expansion report](docs/DATASET_EXPANSION.md) describes a separate
+5,320-match EPL CSV covering 2011–12 through 2024–25. It adds four pinned,
+CC0 OpenFootball seasons while preserving the original 3,800-match research
+dataset and every frozen evaluation result. The quick start above acquires and
+builds this separate dataset before running the full suite.
+
+This output is for data research only; the existing backtest does not consume
+it. See the [source audit](docs/DATA_SOURCE_AUDIT.md) and
+[data dictionary](docs/DATA_DICTIONARY.md).
+
+The quick start also generates the seven-fold robustness and temperature
+calibration studies from the original dataset. They do not consume the
+expanded CSV.
 
 The full report contains the methods, season-level robustness results, calibration findings and limitations: [EdgeLab research report](docs/EDGELAB_RESEARCH_REPORT.md). See [methodology](docs/METHODOLOGY.md) for model assumptions, metrics and temporal rules.
 
