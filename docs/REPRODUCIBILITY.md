@@ -7,8 +7,10 @@ workflow (tested on Python 3.12.13 and 3.12.16, macOS arm64). Other Python versi
 platforms have not been verified. `requirements.txt` pins the audited environment;
 `pyproject.toml` declares package dependencies and console commands.
 
-No raw datasets or historical generated outputs are included in the public file
-allowlist. The complete test suite includes real-data and saved-artifact checks,
+Raw inputs remain excluded. The deployment candidate adds a narrow, hash-pinned
+results-only bundle under `deployment/public/`; see `DEPLOYMENT.md` and
+`deployment/ATTRIBUTION.md` for its audited distribution boundary. It is separate
+from the research checkout's ignored `data/` tree. The complete test suite includes real-data and saved-artifact checks,
 so acquire both pinned OpenFootball source sets and generate the original and
 separate expanded datasets, plus the core research artifacts, before running it.
 A bare checkout without those inputs is not expected to pass the full suite.

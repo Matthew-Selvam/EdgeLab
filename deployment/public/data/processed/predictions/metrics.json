@@ -1,0 +1,1613 @@
+{
+  "run_metadata": {
+    "baseline": {
+      "total_predictions": 760,
+      "train": 0,
+      "validation": 380,
+      "test": 380
+    },
+    "elo_logistic": {
+      "total_predictions": 760,
+      "train": 0,
+      "validation": 380,
+      "test": 380
+    },
+    "poisson": {
+      "total_predictions": 760,
+      "train": 0,
+      "validation": 380,
+      "test": 380
+    },
+    "config": {
+      "training_seasons": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "validation_seasons": [
+        "2023-24"
+      ],
+      "test_seasons": [
+        "2024-25"
+      ],
+      "elo_initial_rating": 1500.0,
+      "elo_k_factor": 20.0,
+      "elo_home_advantage": 60.0,
+      "elo_season_regression_factor": 0.0,
+      "elo_home_scale": 280.0,
+      "elo_draw_scale": 350.0,
+      "baseline_smoothing_alpha": 1.0,
+      "poisson_prior_matches": 5.0,
+      "poisson_tail_tolerance": 1e-10,
+      "poisson_max_goals": 30,
+      "poisson_league_home_rate": 1.5256578947368422,
+      "poisson_league_away_rate": 1.2351973684210527
+    },
+    "source_sha256": "db975a7f31eafe2848b5e7e8a56437d47ce6d5aa260462c52ee21964a5e1ccb9",
+    "date_corrections": {
+      "count": 66,
+      "reference": "https://github.com/openfootball/football.json/issues/54",
+      "audit_file": "date_corrections.json"
+    },
+    "data_quality_notes": []
+  },
+  "validation": {
+    "baseline": {
+      "brier_score": 0.6371048627591864,
+      "log_loss": 1.0540541599693403,
+      "accuracy": 0.4605263157894737,
+      "rps": 0.23377480220477212,
+      "n_matches": 380,
+      "calibration_errors": {
+        "H": 0.01294169534911871,
+        "D": 0.018190151685490402,
+        "A": 0.00524845633637161
+      },
+      "reliability_table": [
+        {
+          "class": "H",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.447585,
+          "obs_freq": 0.460526,
+          "count": 380
+        },
+        {
+          "class": "H",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.23398,
+          "obs_freq": 0.215789,
+          "count": 380
+        },
+        {
+          "class": "D",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.318436,
+          "obs_freq": 0.323684,
+          "count": 380
+        },
+        {
+          "class": "A",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        }
+      ]
+    },
+    "elo_logistic": {
+      "brier_score": 0.632453524513245,
+      "log_loss": 1.045291010877834,
+      "accuracy": 0.4421052631578947,
+      "rps": 0.2147260753013329,
+      "n_matches": 380,
+      "calibration_errors": {
+        "H": 0.1364802960421288,
+        "D": 0.19044714470777596,
+        "A": 0.09037211978746197
+      },
+      "reliability_table": [
+        {
+          "class": "H",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.185385,
+          "obs_freq": 0.083333,
+          "count": 12
+        },
+        {
+          "class": "H",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.247035,
+          "obs_freq": 0.296089,
+          "count": 179
+        },
+        {
+          "class": "H",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.346447,
+          "obs_freq": 0.545455,
+          "count": 88
+        },
+        {
+          "class": "H",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.440982,
+          "obs_freq": 0.647059,
+          "count": 68
+        },
+        {
+          "class": "H",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.544385,
+          "obs_freq": 0.84,
+          "count": 25
+        },
+        {
+          "class": "H",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.632399,
+          "obs_freq": 1.0,
+          "count": 8
+        },
+        {
+          "class": "H",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.266479,
+          "obs_freq": 0.096774,
+          "count": 31
+        },
+        {
+          "class": "D",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.356624,
+          "obs_freq": 0.162602,
+          "count": 123
+        },
+        {
+          "class": "D",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.452409,
+          "obs_freq": 0.261062,
+          "count": 226
+        },
+        {
+          "class": "D",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.173848,
+          "obs_freq": 0.06,
+          "count": 50
+        },
+        {
+          "class": "A",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.23925,
+          "obs_freq": 0.271605,
+          "count": 243
+        },
+        {
+          "class": "A",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.33982,
+          "obs_freq": 0.482143,
+          "count": 56
+        },
+        {
+          "class": "A",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.441057,
+          "obs_freq": 0.88,
+          "count": 25
+        },
+        {
+          "class": "A",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.526162,
+          "obs_freq": 0.833333,
+          "count": 6
+        },
+        {
+          "class": "A",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        }
+      ]
+    },
+    "poisson": {
+      "brier_score": 0.5609050692687646,
+      "log_loss": 0.9508696478719197,
+      "accuracy": 0.55,
+      "rps": 0.19766996828839026,
+      "n_matches": 380,
+      "calibration_errors": {
+        "H": 0.04386269990704722,
+        "D": 0.027167504480700887,
+        "A": 0.03972901853104892
+      },
+      "reliability_table": [
+        {
+          "class": "H",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.094486,
+          "obs_freq": 0.0,
+          "count": 2
+        },
+        {
+          "class": "H",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.151114,
+          "obs_freq": 0.107143,
+          "count": 28
+        },
+        {
+          "class": "H",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.254695,
+          "obs_freq": 0.290909,
+          "count": 55
+        },
+        {
+          "class": "H",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.356881,
+          "obs_freq": 0.390625,
+          "count": 64
+        },
+        {
+          "class": "H",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.445244,
+          "obs_freq": 0.425532,
+          "count": 94
+        },
+        {
+          "class": "H",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.55055,
+          "obs_freq": 0.52381,
+          "count": 42
+        },
+        {
+          "class": "H",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.64165,
+          "obs_freq": 0.584906,
+          "count": 53
+        },
+        {
+          "class": "H",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.752435,
+          "obs_freq": 0.857143,
+          "count": 28
+        },
+        {
+          "class": "H",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.838419,
+          "obs_freq": 1.0,
+          "count": 13
+        },
+        {
+          "class": "H",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.919564,
+          "obs_freq": 1.0,
+          "count": 1
+        },
+        {
+          "class": "D",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.078218,
+          "obs_freq": 0.0,
+          "count": 5
+        },
+        {
+          "class": "D",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.165736,
+          "obs_freq": 0.071429,
+          "count": 70
+        },
+        {
+          "class": "D",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.245884,
+          "obs_freq": 0.254181,
+          "count": 299
+        },
+        {
+          "class": "D",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.308396,
+          "obs_freq": 0.166667,
+          "count": 6
+        },
+        {
+          "class": "D",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.068848,
+          "obs_freq": 0.060606,
+          "count": 33
+        },
+        {
+          "class": "A",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.152584,
+          "obs_freq": 0.184211,
+          "count": 76
+        },
+        {
+          "class": "A",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.256406,
+          "obs_freq": 0.276316,
+          "count": 76
+        },
+        {
+          "class": "A",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.342375,
+          "obs_freq": 0.284211,
+          "count": 95
+        },
+        {
+          "class": "A",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.453567,
+          "obs_freq": 0.477273,
+          "count": 44
+        },
+        {
+          "class": "A",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.545989,
+          "obs_freq": 0.6,
+          "count": 30
+        },
+        {
+          "class": "A",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.648952,
+          "obs_freq": 0.761905,
+          "count": 21
+        },
+        {
+          "class": "A",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.730552,
+          "obs_freq": 0.8,
+          "count": 5
+        },
+        {
+          "class": "A",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        }
+      ]
+    }
+  },
+  "test": {
+    "baseline": {
+      "brier_score": 0.65558904561198,
+      "log_loss": 1.0808935052368156,
+      "accuracy": 0.40789473684210525,
+      "rps": 0.23531630383923946,
+      "n_matches": 380,
+      "calibration_errors": {
+        "H": 0.03968988359824971,
+        "D": 0.010757216735562236,
+        "A": 0.028932666862687417
+      },
+      "reliability_table": [
+        {
+          "class": "H",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.447585,
+          "obs_freq": 0.407895,
+          "count": 380
+        },
+        {
+          "class": "H",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.23398,
+          "obs_freq": 0.244737,
+          "count": 380
+        },
+        {
+          "class": "D",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.318436,
+          "obs_freq": 0.347368,
+          "count": 380
+        },
+        {
+          "class": "A",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        }
+      ]
+    },
+    "elo_logistic": {
+      "brier_score": 0.6483556687348506,
+      "log_loss": 1.0681653314538528,
+      "accuracy": 0.3973684210526316,
+      "rps": 0.21755642101370032,
+      "n_matches": 380,
+      "calibration_errors": {
+        "H": 0.08388829935247212,
+        "D": 0.16206014276302633,
+        "A": 0.11105390010025586
+      },
+      "reliability_table": [
+        {
+          "class": "H",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.181958,
+          "obs_freq": 0.083333,
+          "count": 12
+        },
+        {
+          "class": "H",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.249715,
+          "obs_freq": 0.27933,
+          "count": 179
+        },
+        {
+          "class": "H",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.34501,
+          "obs_freq": 0.446809,
+          "count": 94
+        },
+        {
+          "class": "H",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.443478,
+          "obs_freq": 0.566667,
+          "count": 60
+        },
+        {
+          "class": "H",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.541805,
+          "obs_freq": 0.766667,
+          "count": 30
+        },
+        {
+          "class": "H",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.629495,
+          "obs_freq": 1.0,
+          "count": 3
+        },
+        {
+          "class": "H",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.712342,
+          "obs_freq": 1.0,
+          "count": 2
+        },
+        {
+          "class": "H",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "H",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.180332,
+          "obs_freq": 0.0,
+          "count": 2
+        },
+        {
+          "class": "D",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.270112,
+          "obs_freq": 0.107143,
+          "count": 28
+        },
+        {
+          "class": "D",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.356586,
+          "obs_freq": 0.254098,
+          "count": 122
+        },
+        {
+          "class": "D",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.452437,
+          "obs_freq": 0.258772,
+          "count": 228
+        },
+        {
+          "class": "D",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.176563,
+          "obs_freq": 0.087719,
+          "count": 57
+        },
+        {
+          "class": "A",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.240664,
+          "obs_freq": 0.33195,
+          "count": 241
+        },
+        {
+          "class": "A",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.346332,
+          "obs_freq": 0.490196,
+          "count": 51
+        },
+        {
+          "class": "A",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.435517,
+          "obs_freq": 0.68,
+          "count": 25
+        },
+        {
+          "class": "A",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.552122,
+          "obs_freq": 0.833333,
+          "count": 6
+        },
+        {
+          "class": "A",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        }
+      ]
+    },
+    "poisson": {
+      "brier_score": 0.6392559005517402,
+      "log_loss": 1.0613568061574474,
+      "accuracy": 0.4605263157894737,
+      "rps": 0.22748114644915152,
+      "n_matches": 380,
+      "calibration_errors": {
+        "H": 0.0662551885750008,
+        "D": 0.020469642067895852,
+        "A": 0.07003918642103527
+      },
+      "reliability_table": [
+        {
+          "class": "H",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.090281,
+          "obs_freq": 0.166667,
+          "count": 6
+        },
+        {
+          "class": "H",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.159925,
+          "obs_freq": 0.291667,
+          "count": 24
+        },
+        {
+          "class": "H",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.253803,
+          "obs_freq": 0.264151,
+          "count": 53
+        },
+        {
+          "class": "H",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.356307,
+          "obs_freq": 0.378788,
+          "count": 66
+        },
+        {
+          "class": "H",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.445727,
+          "obs_freq": 0.377358,
+          "count": 106
+        },
+        {
+          "class": "H",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.547129,
+          "obs_freq": 0.520833,
+          "count": 48
+        },
+        {
+          "class": "H",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.643047,
+          "obs_freq": 0.425,
+          "count": 40
+        },
+        {
+          "class": "H",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.747973,
+          "obs_freq": 0.7,
+          "count": 30
+        },
+        {
+          "class": "H",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.836334,
+          "obs_freq": 0.714286,
+          "count": 7
+        },
+        {
+          "class": "H",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.090757,
+          "obs_freq": 0.0,
+          "count": 2
+        },
+        {
+          "class": "D",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.167229,
+          "obs_freq": 0.236842,
+          "count": 76
+        },
+        {
+          "class": "D",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.240707,
+          "obs_freq": 0.248344,
+          "count": 302
+        },
+        {
+          "class": "D",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "D",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "mean_pred": 0.077828,
+          "obs_freq": 0.043478,
+          "count": 23
+        },
+        {
+          "class": "A",
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "mean_pred": 0.154499,
+          "obs_freq": 0.272727,
+          "count": 66
+        },
+        {
+          "class": "A",
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "mean_pred": 0.260085,
+          "obs_freq": 0.365854,
+          "count": 82
+        },
+        {
+          "class": "A",
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "mean_pred": 0.339589,
+          "obs_freq": 0.340206,
+          "count": 97
+        },
+        {
+          "class": "A",
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "mean_pred": 0.440818,
+          "obs_freq": 0.382979,
+          "count": 47
+        },
+        {
+          "class": "A",
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "mean_pred": 0.538474,
+          "obs_freq": 0.461538,
+          "count": 39
+        },
+        {
+          "class": "A",
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "mean_pred": 0.645503,
+          "obs_freq": 0.5,
+          "count": 18
+        },
+        {
+          "class": "A",
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "mean_pred": 0.743869,
+          "obs_freq": 0.625,
+          "count": 8
+        },
+        {
+          "class": "A",
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        },
+        {
+          "class": "A",
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "mean_pred": 0.0,
+          "obs_freq": 0.0,
+          "count": 0
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "validation": {
+      "brier_diff": 0.004651338245941439,
+      "log_loss_diff": 0.008763149091506328,
+      "accuracy_diff": -0.01842105263157895,
+      "rps_diff": 0.019048726903439228
+    },
+    "test": {
+      "brier_diff": 0.007233376877129327,
+      "log_loss_diff": 0.01272817378296276,
+      "accuracy_diff": -0.010526315789473661,
+      "rps_diff": 0.01775988282553914
+    }
+  },
+  "poisson_vs_baseline": {
+    "validation": {
+      "brier_diff": 0.07619979349042183,
+      "log_loss_diff": 0.10318451209742052,
+      "accuracy_diff": 0.08947368421052637
+    },
+    "test": {
+      "brier_diff": 0.01633314506023975,
+      "log_loss_diff": 0.01953669907936817,
+      "accuracy_diff": 0.05263157894736842
+    }
+  }
+}

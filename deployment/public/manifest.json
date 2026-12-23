@@ -1,0 +1,25 @@
+{
+  "excluded": "Football-Data odds and all fixture-level market derivatives; no live forecasts",
+  "files": {
+    "calibration/calibrated_predictions.csv": "3a11afbfb362ab80a406cf2d55af9830e504f50840b1dcebb0b797c2b4c02343",
+    "calibration/metrics.json": "17a6dcc65e994540b9607a329c925839c8e64bf981fce556fb35a3a4cce58958",
+    "calibration/reliability_bins.csv": "dd069b4e63a760c7dd9c6d421725503ca3fdce992feffc66cc258390347b1e3c",
+    "predictions/metrics.json": "591319922d52dbb6aef7121620bcc3d14f2075e47797467576e39fc70e289ad4",
+    "predictions/predictions.csv": "22fb97231cdcb4e8b9f60500c9ed0b65cee62d2e04b604617fe4c88f6e0f4927",
+    "premier_league_expanded.csv": "bfd462a1578d2428ca677e083153ebb7c981d308ee2a741082a51b000733f2ca",
+    "premier_league_matches.csv": "db975a7f31eafe2848b5e7e8a56437d47ce6d5aa260462c52ee21964a5e1ccb9",
+    "robustness/metrics.json": "ad6dc39eacf52217c999664ad3e35951683eda4e2a927f3e2bb392f695be0ccd",
+    "robustness/reliability_bins.csv": "f4f61cd297d5ef188ca01108daa0c2ee621ab40a9a8b8aa63c440afa4c590964",
+    "robustness/season_metrics.csv": "1a48e251c756de945aa488fe9c590de293032710b08f88ceb7c73b3742b52355"
+  },
+  "research_release": "v0.3.0",
+  "schema_version": 1,
+  "source": "OpenFootball football.json",
+  "source_license": "CC0-1.0",
+  "source_license_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md",
+  "source_manifests": [
+    "docs/OPENFOOTBALL_SOURCES.json",
+    "docs/OPENFOOTBALL_EXPANSION_SOURCES.json"
+  ],
+  "source_revision": "e6744429ee395bc86f247348c6184bb08d4eb361"
+}

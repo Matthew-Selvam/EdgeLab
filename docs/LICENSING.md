@@ -25,8 +25,11 @@ The four historical EPL expansion files are taken from the same pinned
 OpenFootball `football.json` revision under its
 [CC0 1.0 dedication](https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md).
 Their URLs and hashes are in `OPENFOOTBALL_EXPANSION_SOURCES.json`.
-The raw files and 5,320-match generated CSV remain excluded from Git as a
-project release policy. This does not change the Football-Data odds terms.
+Raw files remain excluded from Git. The deployment candidate introduces a narrow
+exception for a hash-verified, results-only copy of the canonical CSVs and saved
+non-market research under `deployment/public/`. See
+[the deployment artifact rights audit](../deployment/ATTRIBUTION.md).
+This does not change the Football-Data odds terms.
 
 - **Original EdgeLab code and documentation:** governed by the root MIT licence.
   Third-party quotations, source-format examples and other third-party material
@@ -34,7 +37,8 @@ project release policy. This does not change the Football-Data odds terms.
 - **OpenFootball results:** the [upstream project](https://github.com/openfootball/football.json#license)
   dedicates its schema, data and scripts to the public domain under CC0. The
   pinned source URLs and hashes are in `OPENFOOTBALL_SOURCES.json`. EdgeLab keeps
-  these downloaded inputs and generated datasets outside Git as a release policy.
+  downloaded inputs outside Git. Only the explicitly audited deployment bundle
+  may redistribute generated results and non-market research.
 - **Football-Data.co.uk / Pinnacle odds:** subject to the source's
   [fair-use policy](https://football-data.co.uk/contact.php), checked during this
   hardening audit. It permits private personal/academic use with manual or light

@@ -337,3 +337,22 @@ No dashboard filter refits temperature, updates a model, or modifies the
 frozen predictions or metrics; raw Poisson remains the main dashboard default.
 If research files are absent or inconsistent with the frozen files, that study
 view reports the problem while the original panels remain usable.
+
+## Public deployment snapshot (v0.4.0 preparation)
+
+The deployment entry point reads a separate, checksummed results-only snapshot
+under `deployment/public/`; it does not run ingestion, forecast generation,
+evaluation or calibration fitting. The ten bundled files are byte-identical
+copies of the original canonical/expanded CSVs and saved non-market research.
+The original 3,800-fixture evaluation, seven expanding development folds,
+validation and held-out test boundaries remain unchanged. The expanded
+5,320-fixture dataset remains separate and is not passed to a forecasting model.
+
+This explicit public-data exception relies on the pinned OpenFootball CC0
+results and original EdgeLab model outputs, with file-level attribution and
+rights documented in `deployment/ATTRIBUTION.md`. It does not extend to odds
+or fixture-level market derivatives. Missing or changed public data produces an
+unavailable-data state, never synthesized results or fallback to private data.
+See `DEPLOYMENT.md` for the source-checkout hosting workflow, measurements and
+limitations. The dashboard remains historical research rather than upcoming
+match forecasts, and public availability does not strengthen its evidence.

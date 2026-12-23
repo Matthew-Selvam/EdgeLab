@@ -126,6 +126,26 @@ expanded CSV.
 
 The full report contains the methods, season-level robustness results, calibration findings and limitations: [EdgeLab research report](docs/EDGELAB_RESEARCH_REPORT.md). See [methodology](docs/METHODOLOGY.md) for model assumptions, metrics and temporal rules.
 
+## Public dashboard deployment preparation
+
+The deployment candidate runs the existing five-tab dashboard from a verified,
+results-only snapshot, without downloads or model fitting at startup. It is a
+historical research explorer; it does not forecast upcoming fixtures. A public
+deployment has **not** been created by this preparation work.
+
+```bash
+python3.12 -m venv .venv-cloud
+.venv-cloud/bin/python -m pip install -r deployment/requirements.txt
+.venv-cloud/bin/python -m streamlit run deployment/streamlit_app.py
+```
+
+Select Python 3.12 and `deployment/streamlit_app.py` for Streamlit Community
+Cloud. Its colocated requirements file pins the dashboard runtime. See
+[deployment instructions and verification](docs/DEPLOYMENT.md) and the
+[artifact rights audit](deployment/ATTRIBUTION.md). The explicit public bundle
+contains the original and expanded results CSVs plus only the saved non-market
+outputs required by the dashboard. The expansion is not used in model evaluation.
+
 ## Optional market benchmark
 
 The closing-market study requires ten **manually downloaded** Football-Data.co.uk season CSVs. EdgeLab has no odds scraper or repeated download job. Check the source’s current [fair-use policy](https://football-data.co.uk/contact.php) and the [local input instructions](docs/REPRODUCIBILITY.md#5-optional-retrospective-closing-market-study-manual-inputs) before use.
@@ -134,7 +154,7 @@ The benchmark uses only Pinnacle closing `PSCH/PSCD/PSCA` fields and proportiona
 
 ## Data, licensing and attribution
 
-- The public repository contains original EdgeLab code and documentation, not the local match dataset, raw odds or generated fixture-level outputs. See [the public file allowlist](docs/PUBLIC_FILES.txt).
+- The deployment candidate adds an explicitly audited CC0-results-only research snapshot under `deployment/public/`. Private `data/`, raw odds and fixture-level market derivatives remain excluded. See [the public file allowlist](docs/PUBLIC_FILES.txt) and [artifact rights audit](deployment/ATTRIBUTION.md).
 - OpenFootball results are sourced from a pinned revision and dedicated upstream under CC0. See the [source manifest](docs/OPENFOOTBALL_SOURCES.json) and [OpenFootball license](https://github.com/openfootball/football.json#license).
 - Football-Data.co.uk odds retain their source terms. Their availability does not grant redistribution rights, and EdgeLab’s [MIT License](LICENSE) does not cover third-party data or content.
 - The project’s licensing scope and source-use boundaries are documented in [LICENSING.md](docs/LICENSING.md).

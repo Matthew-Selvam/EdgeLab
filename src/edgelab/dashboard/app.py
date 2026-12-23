@@ -347,7 +347,7 @@ def _note(message: str, *, caution: bool = False) -> None:
     _html(f'<div class="{style}" role="note">{escape(message)}</div>')
 
 
-def main() -> None:
+def main(root: Path = ROOT) -> None:
     st.set_page_config(page_title="EdgeLab | Historical evaluation",
                        layout="wide", initial_sidebar_state="collapsed")
     _html(f"<style>{dashboard_stylesheet()}</style>")
@@ -356,7 +356,7 @@ def main() -> None:
           '<div class="edl-status">Historical research</div></header>')
 
     try:
-        data = load_dashboard_data(ROOT)
+        data = load_dashboard_data(root)
     except ArtifactError as exc:
         st.error(str(exc))
         st.info("Run `python -m edgelab.evaluation --input data/processed/premier_league_matches.csv --output-dir data/processed` from the repository root to generate the saved artifacts.")
@@ -504,7 +504,7 @@ def main() -> None:
         st.caption("Forecasts have date resolution because reliable kickoff timestamps are unavailable. The actual result was attached after each stored forecast was generated.")
 
     with research_tab:
-        render_research_explorer(load_research_data(ROOT, data))
+        render_research_explorer(load_research_data(root, data))
 
     with methodology:
         _section("Research notes", "How to read this evaluation.",

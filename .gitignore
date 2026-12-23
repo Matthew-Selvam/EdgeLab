@@ -16,6 +16,7 @@ market_predictions*.csv
 
 # Python environments, build metadata and caches.
 .venv/
+.venv-cloud/
 venv/
 __pycache__/
 *.py[cod]
