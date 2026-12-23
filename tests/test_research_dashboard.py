@@ -141,6 +141,6 @@ def test_streamlit_research_explorer_with_actual_outputs() -> None:
     season_table = next(item.value for item in app.dataframe if "ECE H" in item.value.columns and
                         "Season" in item.value.columns)
     assert len(season_table) == 3
-    app.radio[2].set_value("test").run(timeout=30)
+    app.radio[3].set_value("test").run(timeout=30)
     calibration_table = next(item.value for item in app.dataframe if "Variant" in item.value.columns)
     assert calibration_table["Brier score"].iloc[1] > calibration_table["Brier score"].iloc[0]

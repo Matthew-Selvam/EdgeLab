@@ -3,7 +3,12 @@
 import pandas as pd
 import pytest
 
-from edgelab.dashboard.app import calibration_chart, comparison_chart, fixture_detail_table
+from edgelab.dashboard.app import (
+    calibration_chart,
+    comparison_chart,
+    dashboard_stylesheet,
+    fixture_detail_table,
+)
 
 
 def test_comparison_chart_keeps_a_zero_origin_and_saved_values() -> None:
@@ -14,9 +19,50 @@ def test_comparison_chart_keeps_a_zero_origin_and_saved_values() -> None:
     brier = comparison_chart(scores, "Brier score")
     assert list(brier.data[0].x) == [.64, .56]
     assert brier.layout.xaxis.range[0] == 0
+    assert brier.layout.margin.r >= 80
     accuracy = comparison_chart(scores, "Accuracy")
     assert list(accuracy.data[0].x) == pytest.approx([46, 55])
     assert list(accuracy.layout.xaxis.range) == [0, 100]
+
+
+def test_dashboard_uses_prominent_period_pills_and_compact_count_strip() -> None:
+    from pathlib import Path
+
+    source = Path(__file__).parents[1] / "src/edgelab/dashboard/app.py"
+    markup = source.read_text(encoding="utf-8")
+    assert 'st.radio("Evaluation period"' in markup
+    assert '"Fixtures"' in markup
+    assert "Models</span>" in markup
+    assert "Selected / saved" in markup
+
+
+def test_dashboard_styles_allow_tab_scrolling_on_narrow_viewports() -> None:
+    from pathlib import Path
+
+    stylesheet = Path(__file__).parents[1] / "src/edgelab/dashboard/styles.css"
+    css = stylesheet.read_text(encoding="utf-8")
+    assert "[role=\"tablist\"]" in css
+    assert "overflow-x: auto" in css
+    assert "[role=\"tab\"][aria-selected=\"true\"]" in css
+    assert "[role=\"tab\"]:focus-visible" in css
+    assert "@media (max-width: 700px)" in css
+    assert "@media (min-width: 701px) and (max-width: 900px)" in css
+    assert "st-key-scoreboard-comparison" in css
+    assert '[data-testid="stColumn"]' in css
+
+
+def test_evaluation_count_strip_is_a_named_accessible_group() -> None:
+    from pathlib import Path
+
+    markup = Path(__file__).parents[1] / "src/edgelab/dashboard/app.py"
+    assert 'role="group" aria-label="Evaluation counts"' in markup.read_text(encoding="utf-8")
+
+
+def test_dashboard_stylesheet_embeds_local_barlow_fonts() -> None:
+    css = dashboard_stylesheet()
+    assert 'font-family: "Barlow", sans-serif' in css
+    assert "data:font/woff2;base64," in css
+    assert 'url("fonts/barlow-400-latin.woff2")' not in css
 
 
 def test_reliability_axes_stay_within_valid_probability_range() -> None:

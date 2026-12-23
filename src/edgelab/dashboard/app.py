@@ -6,6 +6,7 @@ Run from the repository root with:
 
 from __future__ import annotations
 
+import base64
 from html import escape
 from pathlib import Path
 
@@ -53,11 +54,13 @@ LINE_STYLES = {"baseline": "dash", "elo_logistic": "dot", "poisson": "solid",
                "raw": "solid", "temperature": "dot"}
 MARKERS = {"baseline": "circle", "elo_logistic": "square", "poisson": "diamond",
            "raw": "diamond", "temperature": "square"}
-BACKGROUND = "#0B1015"
-SURFACE = "#121A23"
-TEXT = "#F2F5F7"
-MUTED = "#A4B0BC"
-BORDER = "#2B3743"
+COLORS = {"baseline": "#B86143", "elo_logistic": "#203746", "poisson": "#607B72",
+          "raw": "#607B72", "temperature": "#B86143"}
+BACKGROUND = "#F2EFE6"
+SURFACE = "#FAF8F2"
+TEXT = "#203746"
+MUTED = "#53666A"
+BORDER = "#C5CEC5"
 METRICS = {
     "Brier score": ("Brier score", "Lower is better", "Mean sum of three squared probability errors · 0 is perfect"),
     "Log loss": ("Log loss", "Lower is better", "Penalizes low probability on the actual result"),
@@ -69,8 +72,8 @@ def _base_chart(height: int) -> dict:
     """Shared Plotly styling; model identity is also conveyed by text and marks."""
     return dict(
         height=height, paper_bgcolor=BACKGROUND, plot_bgcolor=SURFACE,
-        font=dict(family="sans-serif", color=TEXT, size=12),
-        margin=dict(l=12, r=60, t=30, b=45), hoverlabel=dict(bgcolor="#18232D", font_color=TEXT),
+        font=dict(family="Barlow, sans-serif", color=TEXT, size=12),
+        margin=dict(l=12, r=88, t=34, b=48), hoverlabel=dict(bgcolor="#203746", font_color="#F8F6F0"),
     )
 
 
@@ -86,11 +89,13 @@ def comparison_chart(table: pd.DataFrame, metric: str, better: str | None = None
         x=plotted, y=labels, orientation="h",
         marker=dict(color=[COLORS.get(model, MUTED) for model in table["Model"]]),
         text=[f"{value:.1f}%" if metric == "Accuracy" else f"{value:.4f}" for value in plotted],
-        textposition="outside", textfont=dict(color=TEXT, size=12),
+        textposition="outside", textfont=dict(color=TEXT, size=12, family="Barlow, sans-serif"),
         hovertemplate="%{y}: %{text}<extra></extra>",
     ))
-    upper = 100 if metric == "Accuracy" else max(.1, max(plotted, default=0) * 1.25)
-    figure.update_layout(**_base_chart(310), bargap=.42, showlegend=False,
+    upper = 100 if metric == "Accuracy" else max(.1, max(plotted, default=0) * 1.4)
+    chart_style = _base_chart(300)
+    chart_style["margin"] = dict(l=12, r=96, t=26, b=50)
+    figure.update_layout(**chart_style, bargap=.36, showlegend=False,
                          xaxis=dict(title=f"{metric} {suffix}".strip(), range=[0, upper],
                                     zeroline=False, gridcolor=BORDER, tickformat=".0f" if metric == "Accuracy" else ".2f"),
                          yaxis=dict(autorange="reversed", showgrid=False, title=None))
@@ -318,23 +323,37 @@ def _html(content: str) -> None:
     st.markdown(content, unsafe_allow_html=True)
 
 
+def dashboard_stylesheet() -> str:
+    """Load the dashboard CSS and embed its licensed local font files."""
+    css = Path(__file__).with_name("styles.css").read_text(encoding="utf-8")
+    font_dir = Path(__file__).with_name("fonts")
+    for font_path in font_dir.glob("*.woff2"):
+        encoded = base64.b64encode(font_path.read_bytes()).decode("ascii")
+        css = css.replace(
+            f'url("fonts/{font_path.name}")',
+            f'url("data:font/woff2;base64,{encoded}")',
+        )
+    return css
+
+
 def _section(kicker: str, title: str, detail: str) -> None:
-    _html(f'<div class="edl-section-intro"><div class="edl-eyebrow">{escape(kicker)}</div>'
-          f'<h3>{escape(title)}</h3><p>{escape(detail)}</p></div>')
+    """Render a section title without numbered kickers or decorative labels."""
+    _html(f'<div class="edl-section-intro"><h3>{escape(title)}</h3>'
+          f'<p>{escape(detail)}</p></div>')
 
 
 def _note(message: str, *, caution: bool = False) -> None:
-    style = "edl-note" if caution else "edl-note edl-info"
+    style = "edl-note edl-caution" if caution else "edl-note edl-info"
     _html(f'<div class="{style}" role="note">{escape(message)}</div>')
 
 
 def main() -> None:
-    st.set_page_config(page_title="EdgeLab | Historical evaluation", page_icon="⚽",
+    st.set_page_config(page_title="EdgeLab | Historical evaluation",
                        layout="wide", initial_sidebar_state="collapsed")
-    _html(f"<style>{Path(__file__).with_name('styles.css').read_text(encoding='utf-8')}</style>")
-    _html('<header class="edl-masthead"><div><div class="edl-kicker">Premier League / research archive</div>'
-          '<h1 class="edl-wordmark">EdgeLab</h1><div class="edl-deck">Evidence from saved, out-of-sample football forecasts.</div>'
-          '</div><div class="edl-status">Historical evaluation</div></header>')
+    _html(f"<style>{dashboard_stylesheet()}</style>")
+    _html('<header class="edl-masthead"><div><h1 class="edl-wordmark">EdgeLab</h1>'
+          '<div class="edl-deck">Premier League · saved, out-of-sample forecasts</div></div>'
+          '<div class="edl-status">Historical research</div></header>')
 
     try:
         data = load_dashboard_data(ROOT)
@@ -347,14 +366,15 @@ def main() -> None:
     if not available_splits:
         st.warning("No validation or test forecasts are available.")
         st.stop()
-    filters = st.columns([1.1, .65, 1.55], gap="medium")
-    split = filters[0].selectbox("Evaluation period", available_splits,
-                                 format_func=lambda value: "Validation · 2023–24" if value == "validation" else "Held-out test · 2024–25")
+    split = st.radio("Evaluation period", available_splits, horizontal=True,
+                     format_func=lambda value: "Validation · 2023–24" if value == "validation" else "Held-out test · 2024–25",
+                     key="main_evaluation_split")
     split_rows = data.predictions.loc[data.predictions["split"].eq(split)]
     seasons = sorted(split_rows["season"].unique())
-    season = filters[1].selectbox("Season", seasons)
+    filters = st.columns([.7, 1.7], gap="medium")
+    season = filters[0].selectbox("Season", seasons)
     available_models = list(data.metrics[split])
-    models = filters[2].multiselect("Models to display", available_models, default=available_models,
+    models = filters[1].multiselect("Models to display", available_models, default=available_models,
                                     format_func=lambda value: MODEL_LABELS.get(value, value))
     if not models:
         st.info("Choose at least one model to display its saved results.")
@@ -367,17 +387,16 @@ def main() -> None:
     period_title = "Validation" if split == "validation" else "Held-out test"
     period_class = "edl-period" if split == "validation" else "edl-period edl-test"
     date_min, date_max = rows["match_date"].min(), rows["match_date"].max()
-    _html(f'<div class="{period_class}"><div class="edl-eyebrow">01 / Evaluation window</div>'
-          f'<h2>{period_title} · {escape(season)}</h2>'
+    _html(f'<div class="{period_class}"><h2>{period_title} · {escape(season)}</h2>'
           f'<p>{escape(date_min)} to {escape(date_max)} · Full-split scores use the same fixtures for every model.</p></div>')
     if split == "test":
         _note("Held-out results cover one season. They do not establish long-run superiority; read calibration alongside aggregate scores.", caution=True)
     else:
         _note("2023–24 validation is separate from the 2024–25 held-out test. Select the other period above to inspect it.")
-    _html('<div class="edl-stats">'
-          f'<div class="edl-stat"><span class="edl-stat-label">Fixtures scored</span><span class="edl-stat-value">{split_rows["match_id"].nunique():,}</span><span class="edl-stat-detail">Matched sample in this split</span></div>'
-          f'<div class="edl-stat"><span class="edl-stat-label">Models shown</span><span class="edl-stat-value">{len(models)}</span><span class="edl-stat-detail">Of {len(available_models)} saved models</span></div>'
-          f'<div class="edl-stat"><span class="edl-stat-label">Forecast rows</span><span class="edl-stat-value">{len(rows):,}</span><span class="edl-stat-detail">{rows["match_id"].nunique():,} fixtures in view</span></div>'
+    _html('<div class="edl-stats" role="group" aria-label="Evaluation counts">'
+          f'<div class="edl-stat"><span class="edl-stat-label">Fixtures</span><span class="edl-stat-value">{split_rows["match_id"].nunique():,}</span><span class="edl-stat-detail">In this evaluation split</span></div>'
+          f'<div class="edl-stat"><span class="edl-stat-label">Models</span><span class="edl-stat-value">{len(models)} / {len(available_models)}</span><span class="edl-stat-detail">Selected / saved</span></div>'
+          f'<div class="edl-stat"><span class="edl-stat-label">Forecast rows</span><span class="edl-stat-value">{len(rows):,}</span><span class="edl-stat-detail">Across {rows["match_id"].nunique():,} visible fixtures</span></div>'
           '</div>')
 
     comparison, calibration, history, research_tab, methodology = st.tabs(
@@ -388,22 +407,23 @@ def main() -> None:
         selected_metric = st.radio("Compare metric", list(METRICS), horizontal=True)
         metric_title, direction, explanation = METRICS[selected_metric]
         scores = metric_table(data, split, models)
-        chart_col, table_col = st.columns([1.35, 1], gap="large")
-        with chart_col:
-            st.caption(f"{metric_title} · {direction} · {split_rows['match_id'].nunique():,} fixtures per model")
-            st.plotly_chart(comparison_chart(scores, selected_metric), width="stretch",
-                            config={"displayModeBar": False})
-            st.caption(explanation)
-        with table_col:
-            st.caption("Full-split scorecard")
-            display = scores.copy()
-            display["Model"] = display["Model"].map(lambda model: MODEL_LABELS.get(model, model))
-            display["Accuracy"] *= 100
-            st.dataframe(display, width="stretch", hide_index=True,
-                         column_config={"Brier score": st.column_config.NumberColumn(format="%.4f"),
-                                        "Log loss": st.column_config.NumberColumn(format="%.4f"),
-                                        "Accuracy": st.column_config.NumberColumn(format="%.1f%%")})
-            st.caption("Brier and log loss evaluate probability quality; accuracy counts only the most likely class. Lower Brier and log loss are better, higher accuracy is better.")
+        with st.container(key="scoreboard-comparison"):
+            chart_col, table_col = st.columns([1.35, 1], gap="large")
+            with chart_col:
+                st.caption(f"{metric_title} · {direction} · {split_rows['match_id'].nunique():,} fixtures per model")
+                st.plotly_chart(comparison_chart(scores, selected_metric), width="stretch",
+                                config={"displayModeBar": False})
+                st.caption(explanation)
+            with table_col:
+                st.caption("Full-split scorecard")
+                display = scores.copy()
+                display["Model"] = display["Model"].map(lambda model: MODEL_LABELS.get(model, model))
+                display["Accuracy"] *= 100
+                st.dataframe(display, width="stretch", hide_index=True,
+                             column_config={"Brier score": st.column_config.NumberColumn(format="%.4f"),
+                                            "Log loss": st.column_config.NumberColumn(format="%.4f"),
+                                            "Accuracy": st.column_config.NumberColumn(format="%.1f%%")})
+                st.caption("Brier and log loss evaluate probability quality; accuracy counts only the most likely class. Lower Brier and log loss are better, higher accuracy is better.")
         if split == "test" and "poisson" in models:
             _note(poisson_calibration_note(data), caution=True)
 
@@ -450,7 +470,7 @@ def main() -> None:
             first = chosen.iloc[0]
             score = (f"{int(first.home_goals)}–{int(first.away_goals)}" if data.scores_available else "Result")
             _html('<div class="edl-fixture">'
-                  f'<div class="edl-eyebrow">{escape(str(first.match_date))} / full time</div>'
+                  f'<div class="edl-fixture-result">{escape(str(first.match_date))} · Full time</div>'
                   '<div class="edl-fixture-line">'
                   f'<span>{escape(str(first.home_team))}</span><span class="edl-fixture-score">{score}</span>'
                   f'<span>{escape(str(first.away_team))}</span></div>'
@@ -487,7 +507,7 @@ def main() -> None:
         render_research_explorer(load_research_data(ROOT, data))
 
     with methodology:
-        _section("07 / Research notes", "How to read this evaluation.",
+        _section("Research notes", "How to read this evaluation.",
                  "The interface displays stored artifacts. It never refits a model or recomputes a historical forecast.")
         st.markdown("""- **Development:** 2015–16 through 2022–23. **Validation:** 2023–24. **Held-out test:** 2024–25.
 - Forecasts for every fixture on a date were generated before any result from that date updated Elo or Poisson. Kickoff times were not used.

@@ -7,6 +7,7 @@
 Baseline · Elo · Independent Poisson · Calibration · Market benchmark
 
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Version 0.3.0](https://img.shields.io/badge/version-0.3.0-203746)](pyproject.toml)
 [![MIT License](https://img.shields.io/badge/license-MIT-8A2BE2.svg)](LICENSE)
 [![Premier League](https://img.shields.io/badge/data-Premier%20League-3800%20matches-5B2C83)](docs/EDGELAB_RESEARCH_REPORT.md)
 
@@ -17,6 +18,14 @@ Baseline · Elo · Independent Poisson · Calibration · Market benchmark
 EdgeLab is a reproducible research project for forecasting historical English Premier League match outcomes. It compares three transparent models using chronological, out-of-sample evaluation and keeps validation, held-out testing, calibration studies and a retrospective market benchmark clearly separated.
 
 > **Research only.** The dashboard displays saved forecasts for played matches. It does not predict upcoming fixtures or simulate betting. One held-out season is limited evidence and does not establish long-run superiority.
+
+## Dashboard preview
+
+The dashboard reads saved results and model outputs; it does not train or refit models. This preview shows the validation period and its saved 2023–24 results.
+
+![EdgeLab dashboard at 1440px showing the validation period, model filters, evaluation counts and Brier score comparison](assets/dashboard/desktop-1440.png)
+
+[Tablet view (768px)](assets/dashboard/tablet-768.png) · [Mobile view (390px)](assets/dashboard/mobile-390.png)
 
 ## At a glance
 

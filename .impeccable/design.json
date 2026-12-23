@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T08:00:00Z",
+  "title": "Design System: EdgeLab",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Field Paper", "canonical": "#f2efe6", "tonalRamp": ["#2b2925", "#49463f", "#68645a", "#898478", "#aaa598", "#c6c1b4", "#ddd8cb", "#f2efe6"] },
+      "surface": { "role": "neutral", "displayName": "Soft Paper", "canonical": "#faf8f2", "tonalRamp": ["#2e2d2a", "#4d4b46", "#6c6962", "#8c8880", "#aaa69e", "#c4c0b7", "#dedacf", "#faf8f2"] },
+      "ink": { "role": "neutral", "displayName": "Deep Ink", "canonical": "#203746", "tonalRamp": ["#17262f", "#263943", "#354b55", "#4b606a", "#637781", "#809199", "#a8b4b8", "#e9edef"] },
+      "muted-ink": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#53666a", "tonalRamp": ["#202829", "#343e40", "#485557", "#5c6b6d", "#728082", "#899697", "#a4aeaf", "#e8ebeb"] },
+      "rule": { "role": "neutral", "displayName": "Rule Grey", "canonical": "#c5cec5", "tonalRamp": ["#282b28", "#414641", "#5b625b", "#777f77", "#929b92", "#aeb8ae", "#c5cec5", "#f0f2f0"] },
+      "sage": { "role": "primary", "displayName": "Field Sage", "canonical": "#42665b", "tonalRamp": ["#18231f", "#253630", "#334940", "#42665b", "#65877b", "#8eaa9f", "#bfd0c9", "#edf3f0"] },
+      "rust": { "role": "secondary", "displayName": "Archive Rust", "canonical": "#a34e35", "tonalRamp": ["#321a13", "#51291e", "#713927", "#914831", "#a34e35", "#c37c64", "#daa894", "#f3e8e3"] },
+      "focus-rust": { "role": "secondary", "displayName": "Focus Rust", "canonical": "#97412c", "tonalRamp": ["#2f1711", "#4b241a", "#682f21", "#843b28", "#97412c", "#bd725c", "#d8a18f", "#f2e6e1"] },
+      "caution-rule": { "role": "secondary", "displayName": "Caution Rule", "canonical": "#b97b63", "tonalRamp": ["#38241d", "#5c3b30", "#805441", "#a56b54", "#b97b63", "#ce9d89", "#dfbeb1", "#f5ebe7"] },
+      "table-header": { "role": "neutral", "displayName": "Table Wash", "canonical": "#e8e6dc", "tonalRamp": ["#2b2a27", "#484741", "#65635a", "#838076", "#a19e93", "#bfbcaf", "#d5d2c5", "#e8e6dc"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Responsive EdgeLab wordmark." },
+      "headline": { "displayName": "Headline", "purpose": "Evaluation period title." },
+      "title": { "displayName": "Title", "purpose": "Section and chart titles." },
+      "body": { "displayName": "Body", "purpose": "Supporting explanations, notes, and controls." },
+      "label": { "displayName": "Label", "purpose": "Compact statistic labels and small data headings." },
+      "compact-count-label": { "displayName": "Compact Count Label", "purpose": "Count labels at the compact breakpoint." },
+      "compact-count-detail": { "displayName": "Compact Count Detail", "purpose": "Count supporting text at the compact breakpoint." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "control-state", "value": "background-color, border-color, and color transition over 0.15s ease", "purpose": "Quiet state change for tabs." },
+      { "name": "reduced-motion", "value": "transition-duration: 0.01ms", "purpose": "Effectively removes transitions when reduced motion is requested." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "701px–900px" },
+      { "name": "compact", "value": "700px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Dashboard Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Five-view keyboard-accessible navigation for the dashboard.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Dashboard\"><button class=\"ds-tab ds-tab-selected\" aria-current=\"page\">Scoreboard</button><button class=\"ds-tab\">Calibration</button><button class=\"ds-tab\">Fixture explorer</button></nav>",
+      "css": ".ds-tabs { display: flex; gap: .35rem; overflow-x: auto; padding: .55rem 0 .7rem; border-bottom: 1px solid #c5cec5; } .ds-tab { flex: 0 0 auto; min-height: 2.55rem; padding: .48rem .86rem; border: 1px solid transparent; border-radius: .2rem; background: transparent; color: #53666a; font: 400 .88rem/1.4 Barlow, sans-serif; transition: background-color .15s ease, border-color .15s ease, color .15s ease; } .ds-tab:hover { background: #faf8f2; color: #203746; } .ds-tab:focus-visible { outline: 2px solid #97412c; outline-offset: 2px; } .ds-tab-selected { background: #203746; border-color: #203746; color: #faf8f2; font-weight: 600; } @media (max-width: 700px) { .ds-tabs { gap: .18rem; } .ds-tab { font-size: .79rem; padding-inline: .62rem; } } @media (prefers-reduced-motion: reduce) { .ds-tab { transition-duration: .01ms; } }"
+    },
+    {
+      "name": "Period Choice",
+      "kind": "input",
+      "refersTo": "period-choice",
+      "description": "Two-state period selector for validation and held-out evidence.",
+      "html": "<div class=\"ds-period\" role=\"radiogroup\" aria-label=\"Evaluation period\"><label class=\"ds-choice ds-choice-selected\"><input type=\"radio\" checked name=\"period\"> Validation · 2023–24</label><label class=\"ds-choice\"><input type=\"radio\" name=\"period\"> Held-out test · 2024–25</label></div>",
+      "css": ".ds-period { display: flex; flex-wrap: wrap; gap: .45rem; } .ds-choice { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.45rem; padding: .25rem .8rem; border: 1px solid #c5cec5; border-radius: .2rem; background: #faf8f2; color: #53666a; font: 400 .88rem/1.4 Barlow, sans-serif; } .ds-choice-selected { background: #203746; border-color: #203746; color: #faf8f2; } .ds-choice:focus-within { outline: 2px solid #97412c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Evaluation Count Summary",
+      "kind": "custom",
+      "description": "Accessible three-part evidence summary that reflows at the compact breakpoint.",
+      "html": "<div class=\"ds-counts\" role=\"group\" aria-label=\"Evaluation counts\"><div class=\"ds-count\"><span class=\"ds-count-label\">Fixtures</span><strong>380</strong><span class=\"ds-count-detail\">In this evaluation split</span></div><div class=\"ds-count\"><span class=\"ds-count-label\">Models</span><strong>3 / 3</strong><span class=\"ds-count-detail\">Selected / saved</span></div><div class=\"ds-count\"><span class=\"ds-count-label\">Forecast rows</span><strong>1,140</strong><span class=\"ds-count-detail\">Across 380 visible fixtures</span></div></div>",
+      "css": ".ds-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #c5cec5; } .ds-count { min-width: 0; padding: .65rem .85rem .72rem 0; color: #203746; font-family: Barlow, sans-serif; } .ds-count + .ds-count { border-left: 1px solid #c5cec5; padding-left: 1rem; } .ds-count-label { display: block; margin-bottom: .15rem; color: #53666a; font-size: .7rem; font-weight: 600; letter-spacing: .065em; text-transform: uppercase; } .ds-count strong { display: block; color: #203746; font-size: 1.42rem; font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -.025em; line-height: 1.2; } .ds-count-detail { display: block; margin-top: .15rem; color: #53666a; font-size: .75rem; line-height: 1.4; } @media (max-width: 700px) { .ds-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-count:nth-child(3) { grid-column: 1 / -1; border-left: 0; border-top: 1px solid #c5cec5; padding-left: 0; } .ds-count-label, .ds-count-detail { font-size: .75rem; } .ds-count-label { letter-spacing: .035em; } }"
+    },
+    {
+      "name": "Evidence Note",
+      "kind": "custom",
+      "refersTo": "note",
+      "description": "Compact qualification placed next to the evidence it explains.",
+      "html": "<div class=\"ds-note\" role=\"note\">Held-out results cover one season. Read calibration alongside aggregate scores.</div><div class=\"ds-note ds-note-caution\" role=\"note\">One season is limited evidence about future seasons.</div>",
+      "css": ".ds-note { margin: .6rem 0 1rem; padding: .7rem .85rem; border: 1px solid #c5cec5; border-radius: .18rem; background: #faf8f2; color: #53666a; font: 400 .86rem/1.5 Barlow, sans-serif; } .ds-note-caution { border-color: #b97b63; color: #203746; }"
+    },
+    {
+      "name": "Fixture Detail",
+      "kind": "card",
+      "refersTo": "fixture",
+      "description": "Historical fixture result and date container with an accent score.",
+      "html": "<article class=\"ds-fixture\"><div class=\"ds-fixture-meta\">2024-05-19 · Full time</div><div class=\"ds-fixture-line\"><span>Arsenal</span><strong>2–1</strong><span>Everton</span></div><div class=\"ds-fixture-meta\">Actual outcome · Home win</div></article>",
+      "css": ".ds-fixture { margin: .65rem 0 .8rem; padding: .8rem 1rem; border: 1px solid #c5cec5; border-radius: .18rem; background: #faf8f2; color: #203746; } .ds-fixture-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.1rem; margin: .15rem 0; font: 600 1.12rem/1.4 Barlow, sans-serif; } .ds-fixture-line strong { color: #a34e35; font-size: 1.28rem; font-variant-numeric: tabular-nums; } .ds-fixture-meta { color: #53666a; font: 400 .8rem/1.45 Barlow, sans-serif; }"
+    },
+    {
+      "name": "Model Comparison Row",
+      "kind": "custom",
+      "description": "Compact, aligned label, value, and probability evidence row.",
+      "html": "<div class=\"ds-model-row\"><div><strong class=\"ds-model-name\">Independent Poisson</strong><span class=\"ds-model-meta\">Most likely · Home win</span></div><div class=\"ds-probs\"><div><span>Home</span><strong>55.2%</strong></div><div><span>Draw</span><strong>24.8%</strong></div><div><span>Away</span><strong>20.0%</strong></div></div><div class=\"ds-goals\">Expected goals H / A<strong>1.70 / 0.92</strong></div></div>",
+      "css": ".ds-model-row { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(230px, 2fr) minmax(115px, .9fr); align-items: center; gap: .75rem 1rem; padding: .75rem .35rem; border-bottom: 1px solid #c5cec5; color: #203746; font-family: Barlow, sans-serif; } .ds-model-name, .ds-goals strong { display: block; color: #203746; font-size: .9rem; font-variant-numeric: tabular-nums; } .ds-model-meta, .ds-goals { color: #53666a; font-size: .76rem; } .ds-probs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; } .ds-probs span { display: block; color: #53666a; font-size: .67rem; font-weight: 600; letter-spacing: .035em; } .ds-probs strong { display: block; margin-top: .1rem; color: #203746; font-size: .98rem; font-variant-numeric: tabular-nums; } .ds-goals strong { margin-top: .1rem; font-size: .88rem; } @media (max-width: 700px) { .ds-model-row { grid-template-columns: 1fr; gap: .55rem; } .ds-goals strong { display: inline; margin-left: .28rem; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Season Field Atlas",
+    "overview": "EdgeLab presents saved historical football forecasts as research evidence that can be inspected, compared, and qualified. The visual language pairs warm field-paper surfaces with deep blue-green ink; sage carries a restrained model accent and rust marks baseline comparisons, held-out test emphasis, and caution. Barlow supplies a compact, legible voice across the dashboard and its charts.\n\nThe layout keeps evaluation context, counts, navigation, and results close together. Thin rules and lightly tinted surfaces provide structure without decorative depth. Controls remain native and keyboard accessible, while tables, charts, and fixture details prioritize aligned labels and tabular values. Research-first presentation is a durable product commitment: keep validation and held-out evidence visibly distinct and avoid promotional or betting cues.",
+    "keyCharacteristics": [
+      "Warm paper and pale panel surfaces, anchored by deep ink.",
+      "Compact evidence hierarchy with exact values and nearby qualifications.",
+      "Sage and rust are restrained semantic accents, not decoration.",
+      "Five persistent dashboard tabs and responsive, keyboard-accessible controls."
+    ],
+    "rules": [
+      { "name": "The Evidence Accent Rule", "body": "Use sage and rust to identify model series or mark meaningful evidence states; do not distribute them as decoration.", "section": "colors" },
+      { "name": "The Single-Family Rule", "body": "Use Barlow for interface text and Plotly labels; use tabular numerals wherever numeric values need comparison.", "section": "typography" },
+      { "name": "The Flat Surface Rule", "body": "Establish hierarchy with tonal layering and rules; do not add shadow elevation to ordinary cards or controls.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the warm paper, deep ink, sage, and rust roles consistent.",
+      "Do place validation or held-out context before detailed scores and keep limitations beside the evidence they qualify.",
+      "Do use tabular numerals for counts, probabilities, and metric values.",
+      "Do preserve visible keyboard focus and reduced-motion behavior.",
+      "Do keep the five-tab navigation scrollable on narrow screens and allow radio choices to wrap."
+    ],
+    "donts": [
+      "Don't imply live forecasting, betting utility, or stronger evidence than saved results support.",
+      "Don't use sage or rust as broad decorative fills.",
+      "Don't add shadows or rounded pill controls to the flat, compact visual language.",
+      "Don't use color alone to distinguish model evidence."
+    ]
+  }
+}

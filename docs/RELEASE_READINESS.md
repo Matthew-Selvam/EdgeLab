@@ -1,6 +1,12 @@
 # Public release hardening audit
 
-## Current v0.2.0 candidate — 2026-11-11
+## Historical v0.2.0 release audit — 2026-11-11
+
+> This section records the v0.2.0 staging and publication state as audited on
+> 2026-11-11. Its statements about local commits, tags and release status are
+> historical. The current dashboard-only v0.3.0 candidate is documented in
+> [RELEASE_NOTES_v0.3.0.md](RELEASE_NOTES_v0.3.0.md); it has not been committed,
+> tagged or published.
 
 The initial EdgeLab repository is now public. The local checkout is on `main`
 at `6b069b5f5d3190b1418e107776581d94b18cc18b`, with `origin/main` at

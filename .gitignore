@@ -9,6 +9,11 @@ market_predictions*.csv
 /graphify-out/
 /HANDOFF.md
 
+# Impeccable mockups, questions and review-session artifacts.
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+
 # Python environments, build metadata and caches.
 .venv/
 venv/
